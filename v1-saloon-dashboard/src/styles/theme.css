@@ -153,3 +153,141 @@ body { font-size: 12px; letter-spacing: 0; }
 /* forms */
 .field > label, .field > legend, .label { font-size: 11.5px; }
 .input, .combo input, .search-field input { font-size: 12px; }
+
+/* =====================================================================
+   Phone + tablet
+   ===================================================================== */
+
+/* Header: menu · brand · open status · search */
+.topbar { gap: 8px; padding-left: 8px; padding-right: 8px; }
+.topbar .brand { flex: 1; min-width: 0; gap: 10px; }
+.topbar .brand-text { min-width: 0; }
+.topbar-right { gap: 4px; }
+.topbar .open-dot { margin-right: 6px; }
+.top-btn {
+  display: grid; place-items: center; flex: none;
+  width: 42px; height: 42px; border-radius: 12px;
+  color: #DCE2EC; -webkit-tap-highlight-color: transparent;
+  transition: background var(--t-fast) var(--ease);
+}
+.top-btn:hover, .top-btn:active { background: rgba(255, 255, 255, .08); }
+.top-btn .ic { width: 21px; height: 21px; }
+.top-btn:focus-visible { outline-color: var(--navy-400); }
+@media (min-width: 640px) { .topbar { padding-left: 14px; padding-right: 14px; } }
+
+/* Side menu becomes a slide-out drawer below desktop width */
+.side-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.side-close { display: none; }
+.side-scrim { display: none; }
+@media (max-width: 959px) {
+  .sidebar {
+    display: flex; flex-direction: column;
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 60;
+    width: min(304px, 86vw); overflow-y: auto; overscroll-behavior: contain;
+    padding: calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
+    background: var(--side-bg); color: var(--side-text);
+    transform: translateX(-102%); visibility: hidden;
+    transition: transform 240ms var(--ease), visibility 0s linear 240ms;
+  }
+  .sidebar.is-open {
+    transform: none; visibility: visible;
+    transition: transform 260ms var(--ease);
+    box-shadow: 24px 0 48px -12px rgba(15, 21, 36, .45);
+  }
+  .sidebar .brand { padding: 0 4px; }
+  .side-close {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+    color: var(--side-muted); flex: none;
+  }
+  .side-close:hover { background: var(--side-hover); color: #fff; }
+  .side-close .ic { width: 20px; height: 20px; }
+  .side-scrim:not([hidden]) {
+    display: block; position: fixed; inset: 0; z-index: 55;
+    background: rgba(15, 21, 36, .48);
+    animation: scrim-in 200ms var(--ease) both;
+  }
+  body.menu-open { overflow: hidden; }
+
+  /* finger-sized rows, no keyboard hints on touch */
+  .side-nav a { height: 46px; font-size: 13.5px; }
+  .side-quick button { height: 44px; font-size: 13px; }
+  .side-nav a.active::before { left: -14px; }
+  .nav-key, .side-quick .kbd { display: none; }
+  .side-hours { padding-top: 22px; }
+}
+@keyframes scrim-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sidebar, .sidebar.is-open { transition: none; } }
+
+/* Bottom bar: keep the five tabs together on a wide tablet screen */
+@media (min-width: 640px) and (max-width: 959px) {
+  .bottom-nav { padding-left: max(0px, calc((100vw - 620px) / 2)); padding-right: max(0px, calc((100vw - 620px) / 2)); }
+}
+
+/* =====================================================================
+   Alignment fixes
+   ===================================================================== */
+
+/* Staff cards: each section shares a row with the same section in the
+   neighbouring cards, so status boxes, load bars, stats and footers line up. */
+@supports (grid-template-rows: subgrid) {
+  .staff-card { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 16px; align-content: start; }
+  .staff-add { grid-row: span 6; }
+  .sc-head { align-self: start; }
+  .sc-now { align-self: stretch; align-content: start; }
+  .sc-next { align-self: start; }
+  .sc-foot { align-self: end; margin-top: 0; }
+}
+
+/* Clients toolbar: search, filters and sort sit in one tidy line;
+   on tablets the search takes the first row and filters + sort share the second. */
+@media (min-width: 560px) {
+  .view-clients .panel-tools { flex-wrap: nowrap; }
+  .view-clients .panel-tools .select-btn { width: auto; flex: none; min-width: 168px; }
+}
+@media (min-width: 560px) and (max-width: 1199px) {
+  .view-clients .panel-head > .search-field { flex-basis: 100%; max-width: none; }
+  .view-clients .panel-tools { flex: 1; justify-content: space-between; }
+}
+
+/* Phones: a page's single main button is full width on every page */
+@media (max-width: 559px) {
+  .view-services .page-actions { grid-template-columns: 1fr; }
+  /* small stat cards: icon on top so labels and values stay on one line */
+  .kpi-mini { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .kpi-mini .kpi-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .kpi-mini > div { min-width: 0; max-width: 100%; }
+  .kpi-mini .kpi-value { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* The header already shows open / closed below desktop width */
+@media (max-width: 959px) { .eyebrow .mobile-only:has(.open-pill) { display: none; } }
+
+/* Staff strip on Today: hint that it scrolls sideways */
+.avail-chips { scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+.avail-chips > * { scroll-snap-align: start; flex: none; }
+
+/* KPI cards: tighter on phones so two fit side by side */
+@media (max-width: 559px) {
+  .kpis, .bill-kpis { gap: 10px; }
+  .kpi { padding: 16px; border-radius: 16px; }
+  .kpi-ic { width: 34px; height: 34px; }
+  .kpi-value { font-size: 20px; }
+  .panel, .staff-card { border-radius: 16px; }
+  .panel-head { padding: 16px; }
+}
+
+/* Billing: the last card fills the row instead of sitting alone at half width */
+@media (max-width: 1099px) { .bill-kpis > .kpi:last-child:nth-child(even) { grid-column: 1 / -1; } }
+
+/* Tablet landscape with sidebar: slightly narrower sidebar leaves room for the table */
+@media (min-width: 960px) and (max-width: 1199px) {
+  :root { --side-w: 244px; }
+  .deskbar { padding: 0 24px; }
+  .view { padding-left: 24px; padding-right: 24px; }
+}
+
+/* Pop-ups on phones open as bottom sheets with room for the home bar */
+@media (max-width: 639px) {
+  .modal-layer { bottom: 0; }
+  .dlg-foot { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+}

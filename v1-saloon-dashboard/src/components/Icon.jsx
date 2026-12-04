@@ -39,6 +39,7 @@ const P = {
   chair: <><path d="M7 11V5.5A1.5 1.5 0 0 1 8.5 4h7A1.5 1.5 0 0 1 17 5.5V11" /><rect x="5" y="11" width="14" height="4" rx="1.5" /><path d="M7 15v5M17 15v5M12 15v3" /></>,
   queue: <><circle cx="7" cy="7" r="2.5" /><circle cx="17" cy="7" r="2.5" /><path d="M2.5 17c0-2.6 2-4.5 4.5-4.5s4.5 1.9 4.5 4.5M12.5 17c0-2.6 2-4.5 4.5-4.5s4.5 1.9 4.5 4.5" /></>,
   refresh: <><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8" /><path d="M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16" /><path d="M20 20v-4h-4" /></>,
+  menu: <path d="M4 7h16M4 12h16M4 17h10" />,
   more: <path d="M6 12h.01M12 12h.01M18 12h.01" />,
   filter: <path d="M4 6h16M7 12h10M10 18h4" />,
   sort: <path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3" />,

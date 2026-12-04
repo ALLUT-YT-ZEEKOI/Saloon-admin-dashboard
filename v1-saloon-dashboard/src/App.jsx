@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { BottomNav, Deskbar, Sidebar, Toasts, Topbar } from './components/Shell.jsx';
 import ModalHost from './modals/ModalHost.jsx';
 import TodayView from './views/TodayView.jsx';
@@ -45,7 +45,19 @@ export default function App() {
   const ui = useUIApi();
   const first = useRef(true);
   const View = VIEWS[route];
+  const [menu, setMenu] = useState(false);
+  const closeMenu = useCallback(() => {
+    setMenu(false);
+    document.querySelector('.top-menu')?.focus({ preventScroll: true });
+  }, []);
   useShortcuts();
+
+  // The drawer closes on any page change and locks the page behind it while open.
+  useEffect(() => { setMenu(false); }, [route]);
+  useEffect(() => {
+    document.body.classList.toggle('menu-open', menu);
+    return () => document.body.classList.remove('menu-open');
+  }, [menu]);
 
   useEffect(() => {
     document.title = `${TITLES[route]} · Vee One · Vishnu's Unisex Beauty Salon`;
@@ -63,9 +75,10 @@ export default function App() {
     <>
       <a className="skip-link" href="#view" onClick={skip}>Skip to content</a>
       <div className="app">
-        <Sidebar />
+        <Sidebar open={menu} onClose={closeMenu} />
+        <div className="side-scrim" hidden={!menu} onClick={closeMenu} aria-hidden="true" />
         <div className="main-col">
-          <Topbar />
+          <Topbar onMenu={() => setMenu(true)} menuOpen={menu} />
           <Deskbar />
           <main id="view" tabIndex={-1} key={route} className={`view view-${route}`}>
             <View />

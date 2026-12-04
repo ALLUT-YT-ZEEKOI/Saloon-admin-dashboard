@@ -43,13 +43,30 @@ export function OpenPill() {
   return <span className={`open-pill ${s.open ? 'is-open' : 'is-closed'}`}><span className="dot" aria-hidden="true" />{s.text}</span>;
 }
 
-export function Sidebar() {
+export function Sidebar({ open = false, onClose = () => {} }) {
   const { route } = useUI();
   const A = useActions();
   const badges = useBadges();
+  const ref = useRef(null);
+
+  // Phone / tablet drawer: focus the current page on open, close on Escape.
+  useEffect(() => {
+    if (!open) return undefined;
+    const el = ref.current;
+    (el?.querySelector('.side-nav a.active') || el?.querySelector('.side-nav a'))?.focus({ preventScroll: true });
+    const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); onClose(); } };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  const act = (fn) => () => { onClose(); fn(); };
+
   return (
-    <aside className="sidebar">
-      <Brand />
+    <aside ref={ref} id="app-menu" className={`sidebar ${open ? 'is-open' : ''}`} aria-label="Menu">
+      <div className="side-top">
+        <Brand />
+        <button type="button" className="side-close" onClick={onClose} aria-label="Close menu"><Icon name="x" /></button>
+      </div>
       <div className="salon-card">
         <span className="salon-ic" aria-hidden="true"><Icon name="pin" /></span>
         <span className="salon-text">
@@ -63,7 +80,7 @@ export function Sidebar() {
         {NAV.map((n, i) => {
           const b = badges[n.route];
           return (
-            <a key={n.route} href={`#${n.route}`} data-route={n.route} className={route === n.route ? 'active' : ''} aria-current={route === n.route ? 'page' : undefined}>
+            <a key={n.route} href={`#${n.route}`} data-route={n.route} className={route === n.route ? 'active' : ''} aria-current={route === n.route ? 'page' : undefined} onClick={onClose}>
               <Icon name={n.icon} />
               <span className="nav-text">{n.label}</span>
               {b.n ? <span className={`nav-badge tone-${b.tone}`}>{b.n}<span className="sr-only"> {b.sr}</span></span> : <span className="nav-key" aria-hidden="true">{i + 1}</span>}
@@ -74,8 +91,8 @@ export function Sidebar() {
 
       <p className="nav-group">Quick actions</p>
       <div className="side-quick">
-        <button type="button" onClick={() => A.walkIn()}><Icon name="userPlus" />Add walk-in<Kbd>W</Kbd></button>
-        <button type="button" onClick={() => A.book()}><Icon name="calPlus" />Book appointment<Kbd>B</Kbd></button>
+        <button type="button" onClick={act(() => A.walkIn())}><Icon name="userPlus" />Add walk-in<Kbd>W</Kbd></button>
+        <button type="button" onClick={act(() => A.book())}><Icon name="calPlus" />Book appointment<Kbd>B</Kbd></button>
       </div>
 
       <div className="side-hours">
@@ -90,7 +107,7 @@ export function Sidebar() {
           <span className="avatar av-md av-brand" aria-hidden="true">FD</span>
           <span className="profile-text"><strong>Front desk</strong><small>Owner access</small></span>
         </div>
-        <button type="button" className="side-reset" data-action="reset" onClick={A.confirmReset} title="Reset demo data">
+        <button type="button" className="side-reset" data-action="reset" onClick={act(A.confirmReset)} title="Reset demo data">
           <Icon name="refresh" /><span>Reset demo data</span>
         </button>
       </div>
@@ -98,14 +115,21 @@ export function Sidebar() {
   );
 }
 
-export function Topbar() {
+export function Topbar({ onMenu, menuOpen }) {
   const s = shopStatus();
+  const { route } = useUI();
+  const ui = useUIApi();
+  const search = () => {
+    if (route !== 'clients') ui.navigate('clients', { keepSearchFocus: true });
+    setTimeout(() => document.getElementById('cl-q')?.focus(), 80);
+  };
   return (
     <header className="topbar">
+      <button type="button" className="top-btn top-menu" onClick={onMenu} aria-label="Open menu" aria-expanded={menuOpen} aria-controls="app-menu"><Icon name="menu" /></button>
       <Brand small />
       <div className="topbar-right">
         <span className={`open-dot ${s.open ? 'is-open' : 'is-closed'}`}><span className="dot" aria-hidden="true" />{s.short}</span>
-        <span className="avatar av-sm av-brand" aria-hidden="true">FD</span>
+        <button type="button" className="top-btn" onClick={search} aria-label="Search clients"><Icon name="search" /></button>
       </div>
     </header>
   );
