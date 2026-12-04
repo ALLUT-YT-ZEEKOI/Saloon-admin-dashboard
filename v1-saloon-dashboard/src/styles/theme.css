@@ -259,8 +259,100 @@ body { font-size: 12px; letter-spacing: 0; }
   .kpi-mini .kpi-value { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 
-/* The header already shows open / closed below desktop width */
-@media (max-width: 959px) { .eyebrow .mobile-only:has(.open-pill) { display: none; } }
+/* The header shows open / closed on tablets; on narrow phones it makes room
+   for the + button, so Today shows the status pill instead. */
+@media (min-width: 420px) and (max-width: 959px) { .eyebrow .mobile-only:has(.open-pill) { display: none; } }
+@media (max-width: 419px) { .topbar .open-dot { display: none; } }
+.top-add { background: var(--navy); color: #fff; width: 38px; height: 38px; border-radius: 999px; margin-left: 4px; }
+.top-add:hover, .top-add:active { background: var(--navy-700); }
+.top-add .ic { width: 20px; height: 20px; stroke-width: 2.2; }
+
+/* Desktop help button */
+.desk-help {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+  font-size: 11.5px; font-weight: 600; color: var(--ink-2);
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.desk-help:hover { background: var(--hover); border-color: #D7DCE4; color: var(--ink); }
+.desk-help .ic { width: 15px; height: 15px; color: var(--navy); }
+
+/* -------------------------------------------------------------- "How a visit works" guide */
+.guide-card {
+  margin-bottom: 20px; padding: 18px 20px 20px;
+  background: var(--card); border: 1px solid var(--navy-100); border-radius: var(--r-xl);
+  box-shadow: var(--sh-1);
+  background-image: linear-gradient(180deg, var(--navy-50) 0, #fff 88px);
+}
+.guide-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.guide-head h2 { font-size: 14px; font-weight: 700; color: var(--ink); }
+.guide-head p { margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+.guide-head .btn { flex: none; }
+
+.guide-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: 1fr; counter-reset: none; }
+@media (min-width: 640px) { .guide-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .guide-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+.guide-step {
+  position: relative; display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 14px; border-radius: var(--r-md);
+  background: #fff; border: 1px solid var(--line-2);
+}
+@media (min-width: 1100px) {
+  .guide-step:not(:last-child)::after {
+    content: ""; position: absolute; right: -9px; top: 50%; width: 6px; height: 6px; margin-top: -3px;
+    border-top: 1.5px solid var(--navy-400); border-right: 1.5px solid var(--navy-400); transform: rotate(45deg);
+  }
+}
+.gs-ic { position: relative; display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 999px; background: var(--navy-50); color: var(--navy); }
+.gs-ic .ic { width: 18px; height: 18px; }
+.gs-ic b {
+  position: absolute; top: -4px; right: -4px; display: grid; place-items: center;
+  width: 17px; height: 17px; border-radius: 999px; border: 2px solid #fff; box-sizing: content-box;
+  background: var(--navy); color: #fff; font-size: 9.5px; font-weight: 700;
+}
+.gs-text { display: grid; gap: 3px; min-width: 0; }
+.gs-text strong { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12.5px; font-weight: 650; color: var(--ink); }
+.gs-text > span { font-size: 11.5px; line-height: 1.5; color: var(--ink-2); }
+.gs-text b { font-weight: 650; color: var(--ink); }
+.gs-count { font-style: normal; font-size: 10px; font-weight: 600; color: var(--navy-700); background: var(--navy-50); padding: 1px 7px; border-radius: 999px; }
+@media (max-width: 639px) {
+  .guide-card { padding: 16px; border-radius: 16px; }
+  .guide-head { margin-bottom: 12px; }
+  /* phones: the four steps swipe sideways so the card stays short */
+  .guide-card .guide-steps {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 0 -16px; padding: 0 16px 2px; scroll-padding: 0 16px;
+  }
+  .guide-card .guide-steps::-webkit-scrollbar { display: none; }
+  .guide-card .guide-step { flex: 0 0 78%; scroll-snap-align: start; padding: 12px; }
+}
+
+/* -------------------------------------------------------------- Help pop-up */
+.dlg-body .guide-steps { grid-template-columns: 1fr; }
+.dlg-body .guide-step::after { display: none; }
+.help-h { margin: 20px 0 10px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.help-legend, .help-where { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.help-legend li { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-2); }
+.help-legend .pill { justify-self: start; }
+.help-where li { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; line-height: 1.5; color: var(--ink-2); }
+.help-where .ic { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--navy); }
+.help-where b { color: var(--ink); font-weight: 650; }
+.help-keys { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line-2); font-size: 11.5px; color: var(--muted); line-height: 2; }
+@media (hover: none) { .help-keys { display: none; } }
+
+/* -------------------------------------------------------------- Quick-add sheet */
+.quick-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.quick-item {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px;
+  border-radius: var(--r-md); border: 1px solid var(--line); background: #fff; text-align: left;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.quick-item:hover, .quick-item:active { background: var(--hover); border-color: #D7DCE4; }
+.quick-item .kpi-ic { flex: none; width: 38px; height: 38px; }
+.qi-text { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.qi-text strong { font-size: 13px; font-weight: 650; color: var(--ink); }
+.qi-text small { font-size: 11px; color: var(--muted); }
+.qi-go { width: 16px; height: 16px; color: var(--faint); flex: none; }
 
 /* Staff strip on Today: hint that it scrolls sideways */
 .avail-chips { scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }

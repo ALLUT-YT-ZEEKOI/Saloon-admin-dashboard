@@ -5,6 +5,15 @@ import { useUI } from '../store/UIProvider.jsx';
 import { useActions } from '../store/useActions.js';
 import { fmtTime, mins, money } from '../lib/format.js';
 
+/** What each next-step button does, shown on hover so new staff know before they press. */
+const HINTS = {
+  checkin: 'Client has arrived: moves them to the waiting queue',
+  start: 'Client is in the chair: the stylist shows as busy',
+  finish: 'Service is done: make the bill and take payment',
+  collect: 'Take payment for this unpaid bill',
+  receipt: 'View, print or share the receipt',
+};
+
 /** Button for a visit's next step (Check in / Start service / Finish & bill / …). */
 export function ActionButton({ v, a, name, block }) {
   const A = useActions();
@@ -13,6 +22,7 @@ export function ActionButton({ v, a, name, block }) {
   return (
     <button
       type="button"
+      title={HINTS[a.act]}
       className={`btn btn-row ${cls} ${block ? 'btn-block' : ''}`}
       data-action={a.act}
       data-id={a.id || v.id}

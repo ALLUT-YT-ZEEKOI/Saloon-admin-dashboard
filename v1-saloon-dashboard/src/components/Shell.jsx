@@ -45,6 +45,7 @@ export function OpenPill() {
 
 export function Sidebar({ open = false, onClose = () => {} }) {
   const { route } = useUI();
+  const ui = useUIApi();
   const A = useActions();
   const badges = useBadges();
   const ref = useRef(null);
@@ -93,6 +94,7 @@ export function Sidebar({ open = false, onClose = () => {} }) {
       <div className="side-quick">
         <button type="button" onClick={act(() => A.walkIn())}><Icon name="userPlus" />Add walk-in<Kbd>W</Kbd></button>
         <button type="button" onClick={act(() => A.book())}><Icon name="calPlus" />Book appointment<Kbd>B</Kbd></button>
+        <button type="button" data-action="help" onClick={act(() => ui.openModal('help'))}><Icon name="info" />How it works</button>
       </div>
 
       <div className="side-hours">
@@ -130,6 +132,7 @@ export function Topbar({ onMenu, menuOpen }) {
       <div className="topbar-right">
         <span className={`open-dot ${s.open ? 'is-open' : 'is-closed'}`}><span className="dot" aria-hidden="true" />{s.short}</span>
         <button type="button" className="top-btn" onClick={search} aria-label="Search clients"><Icon name="search" /></button>
+        <button type="button" className="top-btn top-add" data-action="quick-add" onClick={() => ui.openModal('quick', {}, { root: true })} aria-label="Add new: walk-in, appointment or client"><Icon name="plus" /></button>
       </div>
     </header>
   );
@@ -170,6 +173,7 @@ export function Deskbar() {
       <div className="desk-right">
         <span className="desk-date"><Icon name="cal" />{fmtDateLong(today())}</span>
         <OpenPill />
+        <button type="button" className="desk-help" data-action="help" onClick={() => ui.openModal('help')} title="How it works"><Icon name="info" /><span>Help</span></button>
         <span className="desk-divider" aria-hidden="true" />
         <div className="profile">
           <span className="avatar av-sm av-brand" aria-hidden="true">FD</span>

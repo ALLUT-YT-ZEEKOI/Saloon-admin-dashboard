@@ -7,6 +7,7 @@ import BookingModal from './BookingModal.jsx';
 import { CheckoutModal, PaymentModal, ReceiptModal } from './BillingModals.jsx';
 import { ServiceFormModal, StaffFormModal } from './ManageModals.jsx';
 import { AddClientModal, ChooserModal, ClientModal, ConfirmModal, VisitModal } from './RecordModals.jsx';
+import { HelpModal, QuickModal } from '../components/Guide.jsx';
 
 const REGISTRY = {
   walkin: { C: WalkInModal, size: 'md' },
@@ -21,6 +22,8 @@ const REGISTRY = {
   confirm: { C: ConfirmModal, size: 'xs' },
   staffForm: { C: StaffFormModal, size: 'md' },
   serviceForm: { C: ServiceFormModal, size: 'sm' },
+  help: { C: HelpModal, size: 'md' },
+  quick: { C: QuickModal, size: 'sm' },
 };
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';

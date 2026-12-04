@@ -2,6 +2,7 @@ import Icon from '../components/Icon.jsx';
 import { Avatar, AvatarStack, Kbd, PageHead, Progress, SegTabs, StateDot, Empty } from '../components/ui.jsx';
 import { ScheduleList } from '../components/Schedule.jsx';
 import { OpenPill } from '../components/Shell.jsx';
+import { GuideCard } from '../components/Guide.jsx';
 import { useStore } from '../store/StoreProvider.jsx';
 import { useUI, useUIApi } from '../store/UIProvider.jsx';
 import { useActions } from '../store/useActions.js';
@@ -50,6 +51,8 @@ export default function TodayView() {
           </>
         )}
       />
+
+      <GuideCard />
 
       <section className="avail-strip" aria-labelledby="avail-h">
         <div className="avail-head">

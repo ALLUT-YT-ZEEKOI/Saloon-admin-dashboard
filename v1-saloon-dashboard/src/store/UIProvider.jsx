@@ -20,6 +20,7 @@ const initialPrefs = () => ({
   clientSort: 'recent',
   billTab: 'outstanding',
   billRange: 'today',
+  guide: (() => { try { return localStorage.getItem('v1-salon-react:guide') !== 'hidden'; } catch { return true; } })(),
 });
 
 /**
