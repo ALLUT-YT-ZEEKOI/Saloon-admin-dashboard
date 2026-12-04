@@ -238,6 +238,45 @@ body { font-size: 12px; letter-spacing: 0; }
   .sc-foot { align-self: end; margin-top: 0; }
 }
 
+/* Staff card header: the tinted band belongs to the header itself, so it always
+   ends cleanly above the status box instead of cutting through it. */
+.staff-card::before, .staff-card::after { display: none; }
+.sc-head {
+  align-self: stretch;
+  margin: -18px -18px 0; padding: 18px 18px 16px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--hue) 14%, #fff) 0%, color-mix(in srgb, var(--hue) 5%, #fff) 75%);
+  border-bottom: 1px solid color-mix(in srgb, var(--hue) 12%, #fff);
+}
+.staff-card.is-off .sc-head { background: #F3F4F6; border-bottom-color: var(--line-2); }
+/* the pulsing dot takes the same width as the icons in the other states */
+.sc-label .live-dot { margin: 0 3.5px; flex: none; }
+@keyframes live { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--hue) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 4px transparent; } }
+@media (max-width: 559px) {
+  .staff-card { padding: 16px; }
+  .sc-head { margin: -16px -16px 0; padding: 16px 16px 14px; gap: 12px; }
+  .staff-card .av-xl { width: 46px; height: 46px; font-size: 14.5px; }
+  .sc-title h2 { font-size: 15px; }
+  .sc-head .switch { padding: 4px 8px; }
+  .sc-now { padding: 12px; }
+}
+
+/* Schedule rows on phones: three tidy lines
+   1. name ............ status
+   2. service · time · price
+   3. stylist ......... next-step button */
+@container sched (max-width: 499px) {
+  .vrow { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 6px 10px; padding: 12px 14px; align-items: center; }
+  .vrow-time { padding-top: 1px; }
+  .vrow-time .tag { margin-top: 5px; }
+  .vrow-name { font-size: 12.5px; }
+  .vrow-service { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 11.5px; }
+  .vrow-service .vs-name { flex: 0 1 auto; min-width: 0; }
+  .vrow-service .sub { flex: none; color: var(--muted); font-size: 11px; }
+  .vrow-service .sub::before { content: "·"; margin-right: 6px; color: var(--faint); }
+  .vrow-staff { font-size: 11.5px; }
+  .vrow-action .btn-row { min-height: 32px; height: 32px; padding: 0 12px; }
+}
+
 /* Clients toolbar: search, filters and sort sit in one tidy line;
    on tablets the search takes the first row and filters + sort share the second. */
 @media (min-width: 560px) {
