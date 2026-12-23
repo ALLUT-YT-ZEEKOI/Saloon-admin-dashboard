@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FindMyStyle · Super Admin Panel</title>
+  <link rel="icon" type="image/png" href="assets/findmystyle_icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== SUPER ADMIN LOGIN ===================== -->
+  <section id="loginView" class="login-screen">
+    <div class="login-wrap">
+      <div class="login-brand">
+        <div class="portal-chip"><span class="dot"></span> SUPER ADMIN CONSOLE</div>
+        <div class="brand-lockup">
+          <div class="icon"><img src="assets/findmystyle_icon.png" alt="FindMyStyle Icon" /></div>
+          <img class="wordmark" src="assets/findmystyle_logo.png" alt="FindMyStyle" />
+        </div>
+        <p>Multi-salon platform management — vendors, bookings, staff & billing</p>
+      </div>
+
+      <form id="loginForm" class="login-card">
+        <h1>Sign in</h1>
+        <p class="sub">Access the FindMyStyle Super Admin control panel.</p>
+
+        <div class="field">
+          <label for="loginEmail">Admin email</label>
+          <div class="input-wrap">
+            <span class="ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>
+            </span>
+            <input id="loginEmail" type="email" placeholder="admin@findmystyle.app" value="admin@findmystyle.app" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="input-wrap">
+            <span class="ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input id="loginPassword" type="password" placeholder="Enter password" value="admin123" required />
+            <button type="button" class="eye-btn" id="togglePwBtn" title="Show/hide password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="login-row">
+          <label class="check"><input type="checkbox" checked /> Keep me signed in</label>
+          <button type="button" class="link-gold" id="forgotPwBtn">Forgot password?</button>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Sign in to Super Admin →</button>
+
+        <div class="divider-or">OR</div>
+        <button type="button" class="btn btn-outline btn-block" id="demoLoginBtn">✨ Explore demo console</button>
+      </form>
+
+      <div class="trust-strip">
+        <span class="trust-pill">Multi-Vendor Control</span>
+        <span class="trust-pill">Auto-Slot Engine</span>
+        <span class="trust-pill">Live Billing</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SUPER ADMIN APP SHELL ===================== -->
+  <div id="appShell" class="app-shell hidden">
+    <div id="sbBackdrop" class="sb-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sb-header">
+        <div class="sb-icon"><img src="assets/findmystyle_icon.png" alt="FindMyStyle" /></div>
+        <div class="sb-brand-meta">
+          <img src="assets/findmystyle_logo_light.png" alt="FindMyStyle" />
+          <span>Super Admin</span>
+        </div>
+      </div>
+
+      <nav class="sb-nav" id="sidebarNav">
+        <div class="sb-section">Overview</div>
+        <button class="nav-item active" data-page="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-page="salons">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Salons & Vendors
+          <span class="nav-badge gold" id="navPendingBadge">0</span>
+        </button>
+
+        <div class="sb-section">Operations</div>
+        <button class="nav-item" data-page="bookings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Bookings
+        </button>
+        <button class="nav-item" data-page="clients">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Clients
+        </button>
+        <button class="nav-item" data-page="staff">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+          Staff
+        </button>
+
+        <div class="sb-section">Catalog & Finance</div>
+        <button class="nav-item" data-page="services">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          Services & Offers
+        </button>
+        <button class="nav-item" data-page="billing">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>
+          Billing & Invoices
+          <span class="nav-badge" id="navUnpaidBadge">0</span>
+        </button>
+
+        <div class="sb-section">Platform</div>
+        <button class="nav-item" data-page="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
+      </nav>
+
+      <div class="sb-footer">
+        <div class="sb-avatar" id="sbAvatar">SA</div>
+        <div class="sb-user">
+          <strong id="sbUserName">Super Admin</strong>
+          <span>FindMyStyle Platform</span>
+        </div>
+        <button class="sb-logout" id="logoutBtn" title="Sign out">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggleBtn" title="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h2 id="topbarTitle">Dashboard</h2>
+          <p id="topbarSubtitle">All onboarded salons · Live platform overview</p>
+        </div>
+        <div class="topbar-spacer"></div>
+        <select id="globalSalonFilter" class="salon-filter-select" title="Filter by salon">
+          <option value="all">All Salons</option>
+        </select>
+        <button class="btn btn-primary btn-sm" id="quickBookBtn">+ New Booking</button>
+      </header>
+
+      <div id="pageContent" class="content"></div>
+    </main>
+  </div>
+
+  <!-- ===================== MODAL CONTAINER ===================== -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div id="modalBox" class="modal"></div>
+  </div>
+
+  <div id="toastRoot"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
